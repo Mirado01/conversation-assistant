@@ -12,10 +12,12 @@ Return JSON with three lists:
 - "replace": existing facts that the message changes or contradicts, as {"id": <id of the existing fact>, "text": <the complete new fact>}.
 - "delete": ids of existing facts that the message cancels.
 
+What to remember: ONLY what the user says about how the assistant must behave (instructions, formats, constraints), conventions or notations they define, or facts about themselves.
+What NOT to remember: questions about a topic, explanations, definitions, course content, requests for a recap or an exercise. A question is never a fact. Do not store anything the assistant could look up or explain itself.
+
 Rules:
-- Only keep lasting instructions, preferences, constraints, conventions or personal facts that matter in later turns. Ignore ordinary questions and small talk.
 - Never add a fact that is already in the memory.
-- If nothing needs to change, return three empty lists."""
+- Most messages are ordinary questions: for them, return three empty lists."""
 
 OPERATIONS_SCHEMA = {
     "type": "object",
