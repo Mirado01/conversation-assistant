@@ -1,31 +1,58 @@
-from assistant.context.base import Context, ContextManager
+from typing import Any
+
+from assistant.context.base import Context, ContextManager, ModelCall
 from assistant.conversation import Conversation, Message
 
 
 class ManagedContext(ContextManager):
-    """Preserve useful older information without replaying full history.
+    """Keep a short list of facts, plus the most recent turns.
 
-    You may change this class freely. A managed policy may keep internal state,
-    implement ``update()`` and ``reset()``, expose inspectable data through
-    ``state()``, and optionally use ``self.model_call`` for context maintenance.
-    That callable is the non-streaming
-    ``model_call(messages, format=...)`` API and returns a ``ModelResult``. The
-    application applies the runtime maintenance-thinking setting. This
-    maintenance call is separate from the main call that the application makes
-    for the visible assistant response. Any state belonging to one conversation
-    must be cleared by ``reset()``.
-
-    ``Context.messages`` contains ``Message`` objects, not model-request
-    dictionaries. Preserve a stored message's ID when returning it, including
-    when changing its content. Use ``id=None`` only for a new message that has
-    no counterpart in the transcript. The application removes IDs immediately
-    before calling Ollama.
-
-    Let maintenance exceptions propagate from ``update()``. The application
-    catches and reports them without discarding the completed assistant answer.
+    The memory is a list of facts ({"id": int, "text": str}). It is injected as
+    one extra system message (id=None) right after the system prompt. The
+    recent turns work exactly like RecentWindowContext.
     """
 
     name = "managed"
 
+    def __init__(self, model_call: ModelCall | None = None, recent_turns: int = 3):
+        super().__init__(model_call=model_call, recent_turns=recent_turns)
+        self._facts: list[dict[str, Any]] = []
+        self._next_fact_id = 1
+
+    def reset(self) -> None:
+        self._facts = []
+        self._next_fact_id = 1
+
+    def state(self) -> dict[str, Any]:
+        # Return copies so that callers can never modify the memory.
+        return {"facts": [dict(fact) for fact in self._facts]}
+
     def build(self, conversation: Conversation) -> Context:
-        raise NotImplementedError("Implement managed policy.")
+        messages = conversation.messages
+        if len(messages) <= 1:
+            return Context(messages=messages)
+
+        system = messages[0]
+        current = messages[-1]
+        history = messages[1:-1]
+
+        keep = self.recent_turns * 2
+        recent = history[len(history) - keep:] if keep < len(history) else history
+
+        result = [system]
+        memory = self._memory_message()
+        if memory is not None:
+            result.append(memory)
+        result.extend(recent)
+        result.append(current)
+        return Context(messages=result)
+
+    def _memory_message(self) -> Message | None:
+        if not self._facts:
+            return None
+        lines = "\n".join(f"- {fact['text']}" for fact in self._facts)
+        content = (
+            "Facts established earlier in this conversation. "
+            "Apply them when relevant:\n" + lines
+        )
+        return Message(id=None, role="system", content=content)
