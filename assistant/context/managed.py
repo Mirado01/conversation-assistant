@@ -12,12 +12,30 @@ Return JSON with three lists:
 - "replace": existing facts that the message changes or contradicts, as {"id": <id of the existing fact>, "text": <the complete new fact>}.
 - "delete": ids of existing facts that the message cancels.
 
-What to remember: ONLY what the user says about how the assistant must behave (instructions, formats, constraints), conventions or notations they define, or facts about themselves.
-What NOT to remember: questions about a topic, explanations, definitions, course content, requests for a recap or an exercise. A question is never a fact. Do not store anything the assistant could look up or explain itself.
+Only store a standing instruction: something the user wants applied to ALL later answers, a notation or convention they define for the whole conversation, or a lasting fact about themselves. Test: would it still matter when answering a different, unrelated question later? If not, store nothing.
+A question, a request for an explanation, a one-time request, or a format request for this single answer ("in one sentence...", "start by...") is NOT a standing instruction. Never rephrase the user's question as a fact, and never answer it yourself.
+If the message changes or cancels a remembered fact, use "replace" or "delete" with its id. Never add a fact that is already in the memory.
 
-Rules:
-- Never add a fact that is already in the memory.
-- Most messages are ordinary questions: for them, return three empty lists."""
+Examples:
+Memory: (empty)
+Message: From now on, answer in French.
+Output: {"add": ["Answer in French."], "replace": [], "delete": []}
+
+Memory: (empty)
+Message: In one sentence, what is a hash table?
+Output: {"add": [], "replace": [], "delete": []}
+
+Memory: (empty)
+Message: Start by recalling what a prime number is.
+Output: {"add": [], "replace": [], "delete": []}
+
+Memory: [1] Answer in French.
+Message: Actually, answer in English instead.
+Output: {"add": [], "replace": [{"id": 1, "text": "Answer in English."}], "delete": []}
+
+Memory: [1] Answer in English.
+Message: Forget my instruction about the language.
+Output: {"add": [], "replace": [], "delete": [1]}"""
 
 OPERATIONS_SCHEMA = {
     "type": "object",
