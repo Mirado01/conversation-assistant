@@ -1,0 +1,118 @@
+{
+  "scenario": "recall",
+  "policy": "stateless",
+  "model": "gemma4:e2b",
+  "num_ctx": 4096,
+  "recent_turns": 3,
+  "num_predict": 500,
+  "temperature": 0.2,
+  "seed": 42,
+  "thinking_mode": "off",
+  "records": [
+    {
+      "turn": 1,
+      "user": "For this conversation, use E to denote the loss function instead of L.",
+      "assistant": "Understood. For the remainder of this conversation, I will use **E** to denote the loss function.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 65,
+      "eval_count": 23,
+      "prompt_utilization": 0.015869140625,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "For this conversation, use E to denote the loss function instead of L."
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 2,
+      "user": "In one sentence, what does gradient descent do?",
+      "assistant": "Gradient descent is an optimization algorithm used to find the minimum of a function by iteratively moving in the direction of the steepest descent, which is determined by the negative of the gradient.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 60,
+      "eval_count": 36,
+      "prompt_utilization": 0.0146484375,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        3
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "In one sentence, what does gradient descent do?"
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 3,
+      "user": "What symbol did I ask you to use for the loss function?",
+      "assistant": "You have not asked me to use a specific symbol for the loss function in this conversation.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 63,
+      "eval_count": 19,
+      "prompt_utilization": 0.015380859375,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        5
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "What symbol did I ask you to use for the loss function?"
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    }
+  ]
+}
