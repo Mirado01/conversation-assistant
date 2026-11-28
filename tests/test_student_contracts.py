@@ -3,7 +3,6 @@ from assistant.context import FullHistoryContext, RecentWindowContext
 from assistant.conversation import Conversation
 
 
-@pytest.mark.skip(reason="Enable after implementing the full-history policy")
 def test_full_history():
     c = Conversation("system"); c.add_user("a"); c.add_assistant("b"); c.add_user("c")
     assert [m.id for m in FullHistoryContext().build(c).messages] == [0, 1, 2, 3]

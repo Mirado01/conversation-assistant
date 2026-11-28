@@ -8,4 +8,4 @@ class FullHistoryContext(ContextManager):
     name = "full_history"
 
     def build(self, conversation: Conversation) -> Context:
-        raise NotImplementedError("Implement full-history policy.")
+        return Context(messages=conversation.messages)
