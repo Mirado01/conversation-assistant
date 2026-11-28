@@ -8,7 +8,6 @@ def test_full_history():
     assert [m.id for m in FullHistoryContext().build(c).messages] == [0, 1, 2, 3]
 
 
-@pytest.mark.skip(reason="Enable after implementing the recent-turn policy")
 def test_recent_window():
     c = Conversation("system")
     for i in range(5): c.add_user(f"q{i}"); c.add_assistant(f"a{i}")
