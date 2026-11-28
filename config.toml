@@ -1,5 +1,5 @@
 [model]
-name = "gemma4:e4b"
+name = "gemma4:e2b"
 host = "http://localhost:11434"
 num_ctx = 4096
 num_predict = 500
