@@ -5,34 +5,36 @@ from assistant.context.base import Context, ContextManager, ModelCall
 from assistant.conversation import Conversation, Message
 
 MAINTENANCE_PROMPT = """You maintain a short memory of a conversation between a user and an assistant.
-You receive the current memory and the user's latest message. Decide how the memory must change.
+You receive the current memory (each fact has an id in brackets) and the user's latest message. Decide how the memory must change.
+
+Return JSON with three lists:
+- "add": new facts to remember, each one a short self-contained sentence in English.
+- "replace": existing facts that the message changes or contradicts, as {"id": <id of the existing fact>, "text": <the complete new fact>}.
+- "delete": ids of existing facts that the message cancels.
 
 Rules:
-- Add a fact only if the message states a lasting instruction, preference, constraint, convention or personal fact that matters in later turns. Ignore ordinary questions and small talk.
-- If the message changes or contradicts an existing fact, use "replace" with that fact's id and write the complete new fact.
-- If the message cancels an existing fact, use "delete" with that fact's id.
-- Write each fact as one short, self-contained sentence in English.
-- If nothing needs to change, return an empty operations list.
-
-Return only JSON."""
+- Only keep lasting instructions, preferences, constraints, conventions or personal facts that matter in later turns. Ignore ordinary questions and small talk.
+- Never add a fact that is already in the memory.
+- If nothing needs to change, return three empty lists."""
 
 OPERATIONS_SCHEMA = {
     "type": "object",
     "properties": {
-        "operations": {
+        "add": {"type": "array", "items": {"type": "string"}},
+        "replace": {
             "type": "array",
             "items": {
                 "type": "object",
                 "properties": {
-                    "op": {"type": "string", "enum": ["add", "replace", "delete"]},
                     "id": {"type": "integer"},
                     "text": {"type": "string"},
                 },
-                "required": ["op"],
+                "required": ["id", "text"],
             },
-        }
+        },
+        "delete": {"type": "array", "items": {"type": "integer"}},
     },
-    "required": ["operations"],
+    "required": ["add", "replace", "delete"],
 }
 
 
@@ -51,14 +53,19 @@ class ManagedContext(ContextManager):
         super().__init__(model_call=model_call, recent_turns=recent_turns)
         self._facts: list[dict[str, Any]] = []
         self._next_fact_id = 1
+        self._ignored = 0
 
     def reset(self) -> None:
         self._facts = []
         self._next_fact_id = 1
+        self._ignored = 0
 
     def state(self) -> dict[str, Any]:
         # Return copies so that callers can never modify the memory.
-        return {"facts": [dict(fact) for fact in self._facts]}
+        return {
+            "facts": [dict(fact) for fact in self._facts],
+            "ignored_operations": self._ignored,
+        }
 
     def build(self, conversation: Conversation) -> Context:
         messages = conversation.messages
@@ -97,7 +104,7 @@ class ManagedContext(ContextManager):
         data = json.loads(result.text)
         if not isinstance(data, dict):
             raise ValueError("maintenance output is not a JSON object")
-        self._apply_operations(data.get("operations", []))
+        self._apply_operations(data)
 
     def _maintenance_messages(self, user_text: str) -> list[dict[str, str]]:
         if self._facts:
@@ -110,20 +117,29 @@ class ManagedContext(ContextManager):
             {"role": "user", "content": content},
         ]
 
-    def _apply_operations(self, operations: list[Any]) -> None:
-        for op in operations:
-            if not isinstance(op, dict):
-                continue
-            kind = op.get("op")
-            text = str(op.get("text") or "").strip()
-            fact = self._find_fact(op.get("id"))
-            if kind == "add" and text:
+    def _apply_operations(self, data: dict[str, Any]) -> None:
+        for fact_id in data.get("delete") or []:
+            fact = self._find_fact(fact_id)
+            if fact is None:
+                self._ignored += 1
+            else:
+                self._facts.remove(fact)
+
+        for item in data.get("replace") or []:
+            fact = self._find_fact(item.get("id")) if isinstance(item, dict) else None
+            text = str(item.get("text") or "").strip() if isinstance(item, dict) else ""
+            if fact is None or not text:
+                self._ignored += 1
+            else:
+                fact["text"] = text
+
+        for text in data.get("add") or []:
+            text = str(text or "").strip()
+            if not text:
+                self._ignored += 1
+            else:
                 self._facts.append({"id": self._next_fact_id, "text": text})
                 self._next_fact_id += 1
-            elif kind == "replace" and fact is not None and text:
-                fact["text"] = text
-            elif kind == "delete" and fact is not None:
-                self._facts.remove(fact)
 
     def _find_fact(self, fact_id: Any) -> dict[str, Any] | None:
         for fact in self._facts:
