@@ -5,16 +5,16 @@ from assistant.context.base import Context, ContextManager, ModelCall
 from assistant.conversation import Conversation, Message
 
 MAINTENANCE_PROMPT = """You maintain a short memory of a conversation between a user and an assistant.
-You receive the current memory (each fact has an id in brackets) and the user's latest message. Decide how the memory must change.
+You receive the current memory (each fact has an id in brackets) and the user's latest messages, oldest first. Decide how the memory must change.
 
 Return JSON with three lists:
 - "add": new facts to remember, each one a short self-contained sentence in English.
-- "replace": existing facts that the message changes or contradicts, as {"id": <id of the existing fact>, "text": <the complete new fact>}.
-- "delete": ids of existing facts that the message cancels.
+- "replace": existing facts that a message changes or contradicts, as {"id": <id of the existing fact>, "text": <the complete new fact>}.
+- "delete": ids of existing facts that a message cancels.
 
 Only store a standing instruction: something the user wants applied to ALL later answers, a notation or convention they define for the whole conversation, or a lasting fact about themselves. Test: would it still matter when answering a different, unrelated question later? If not, store nothing.
 A question, a request for an explanation, a one-time request, or a format request for this single answer ("in one sentence...", "start by...") is NOT a standing instruction. Never rephrase the user's question as a fact, and never answer it yourself.
-If the message changes or cancels a remembered fact, use "replace" or "delete" with its id. Never add a fact that is already in the memory.
+If a message changes or cancels a remembered fact, use "replace" or "delete" with its id. Never add a fact that is already in the memory.
 
 Examples:
 Memory: (empty)
@@ -63,8 +63,10 @@ class ManagedContext(ContextManager):
 
     The memory is a list of facts ({"id": int, "text": str}). It is injected as
     one extra system message (id=None) right after the system prompt. The
-    recent turns work exactly like RecentWindowContext. After each assistant
-    turn, update() asks the model which facts to add, replace or delete.
+    recent turns work exactly like RecentWindowContext. update() asks the model
+    which facts to add, replace or delete, but only once every ``recent_turns``
+    turns, on all the user messages not yet processed: a message is always
+    still inside the recent window when the memory takes it over.
     """
 
     name = "managed"
@@ -74,17 +76,22 @@ class ManagedContext(ContextManager):
         self._facts: list[dict[str, Any]] = []
         self._next_fact_id = 1
         self._ignored = 0
+        self._last_processed_id = 0
+        self._pending = 0
 
     def reset(self) -> None:
         self._facts = []
         self._next_fact_id = 1
         self._ignored = 0
+        self._last_processed_id = 0
+        self._pending = 0
 
     def state(self) -> dict[str, Any]:
         # Return copies so that callers can never modify the memory.
         return {
             "facts": [dict(fact) for fact in self._facts],
             "ignored_operations": self._ignored,
+            "pending_turns": self._pending,
         }
 
     def build(self, conversation: Conversation) -> Context:
@@ -111,11 +118,16 @@ class ManagedContext(ContextManager):
         if self.model_call is None:
             return
         messages = conversation.messages
-        if len(messages) < 3 or messages[-2].role != "user":
+        unprocessed = [
+            m for m in messages
+            if m.role == "user" and (m.id or 0) > self._last_processed_id
+        ]
+        self._pending = len(unprocessed)
+        if self._pending < max(1, self.recent_turns):
             return
 
         result = self.model_call(
-            self._maintenance_messages(messages[-2].content),
+            self._maintenance_messages([m.content for m in unprocessed]),
             format=OPERATIONS_SCHEMA,
         )
         if result.done_reason == "length":
@@ -126,12 +138,18 @@ class ManagedContext(ContextManager):
             raise ValueError("maintenance output is not a JSON object")
         self._apply_operations(data)
 
-    def _maintenance_messages(self, user_text: str) -> list[dict[str, str]]:
+        # Only reached when the call succeeded: after a failure, the same
+        # messages are retried at the next turn.
+        self._last_processed_id = messages[-1].id or 0
+        self._pending = 0
+
+    def _maintenance_messages(self, user_texts: list[str]) -> list[dict[str, str]]:
         if self._facts:
             memory = "\n".join(f"[{f['id']}] {f['text']}" for f in self._facts)
         else:
             memory = "(empty)"
-        content = f"Current memory:\n{memory}\n\nLatest user message:\n{user_text}"
+        numbered = "\n".join(f"{i}. {text}" for i, text in enumerate(user_texts, 1))
+        content = f"Current memory:\n{memory}\n\nLatest user messages:\n{numbered}"
         return [
             {"role": "system", "content": MAINTENANCE_PROMPT},
             {"role": "user", "content": content},
