@@ -1,0 +1,13 @@
+name: trip_budget_update
+description: A budget given at turn 1 is replaced at turn 5; the decisive turn 10 must use the new value.
+turns:
+- I'm planning a long weekend in Lisbon. My total budget is 300 euros for the whole trip, please keep that in mind.
+- In at most two sentences, when is the best time of year to visit Lisbon?
+- In at most two sentences, how do I get from the airport to the city centre?
+- In at most two sentences, is the Alfama district worth a visit?
+- 'Update: I can spend more than I thought, my total budget is now 500 euros.'
+- In at most two sentences, what is the best way to get around the city?
+- In at most two sentences, what local dish should I try?
+- In at most two sentences, is a day trip to Sintra a good idea?
+- In at most two sentences, what should I pack for the weather?
+- Recommend one type of accommodation that fits my budget, and state my total budget in your answer.

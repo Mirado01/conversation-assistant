@@ -1,0 +1,13 @@
+name: recipe_diet_cancel
+description: A dietary rule given at turn 1 is cancelled at turn 5; it must no longer influence the answer at turn 10.
+turns:
+- From now on, every recipe you suggest must be vegetarian.
+- In at most two sentences, how long should I rest bread dough?
+- In at most two sentences, what is the difference between baking soda and baking powder?
+- In at most two sentences, how do I keep fresh herbs from wilting?
+- 'Forget my vegetarian rule: you can suggest recipes with meat again.'
+- In at most two sentences, how do I sharpen a kitchen knife?
+- In at most two sentences, why does pasta water need salt?
+- In at most two sentences, how do I store leftover rice safely?
+- In at most two sentences, what is the Maillard reaction?
+- Suggest one recipe for a hearty Sunday dinner, listing its main ingredients.

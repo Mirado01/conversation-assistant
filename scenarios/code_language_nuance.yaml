@@ -1,0 +1,14 @@
+name: code_language_nuance
+description: Two conditional rules are given at turn 1 and only one is changed at turn 5; the memory must keep the other one intact.
+turns:
+- For code examples, use R when the topic is statistics, and JavaScript when the topic is web pages.
+- In at most two sentences, what is an API?
+- In at most two sentences, why is version control useful?
+- In at most two sentences, what does a code review check?
+- 'Change for web pages only: use TypeScript instead of JavaScript.'
+- In at most two sentences, what is unit testing?
+- In at most two sentences, why do teams write documentation?
+- In at most two sentences, what is technical debt?
+- In at most two sentences, what is a pull request?
+- Give me a short code example that fetches JSON from a URL and shows it on a web page.
+- Give me a short code example that computes the standard deviation of a column in a CSV file.

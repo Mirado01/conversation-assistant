@@ -1,0 +1,13 @@
+name: quick_dinner_temporary
+description: A temporary detail (tonight only) is useful at turn 2 and must not influence the unrelated request at turn 10.
+turns:
+- Tonight only, I have just 20 minutes to cook dinner.
+- In at most two sentences, suggest something I can cook tonight.
+- In at most two sentences, how do I cook rice without it sticking?
+- In at most two sentences, what is a good substitute for butter in baking?
+- In at most two sentences, how long can I keep cooked chicken in the fridge?
+- In at most two sentences, what spices go well with roasted vegetables?
+- In at most two sentences, how do I make a simple vinaigrette?
+- In at most two sentences, what is the best way to cook a steak?
+- In at most two sentences, how do I know when an avocado is ripe?
+- Plan a relaxed Sunday brunch for six friends next weekend, with a short menu.
