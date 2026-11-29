@@ -1,8 +1,12 @@
+import copy
 import json
 from typing import Any
 
 from assistant.context.base import Context, ContextManager, ModelCall
 from assistant.conversation import Conversation, Message
+
+MAX_FACTS = 8
+MAX_FACT_CHARS = 200
 
 MAINTENANCE_PROMPT = """You maintain a short memory of a conversation between a user and an assistant.
 You receive the current memory (each fact has an id in brackets) and the user's latest messages, oldest first. Decide how the memory must change.
@@ -58,40 +62,69 @@ OPERATIONS_SCHEMA = {
 }
 
 
-class ManagedContext(ContextManager):
-    """Keep a short list of facts, plus the most recent turns.
+def _normalize(text: str) -> str:
+    return " ".join(text.lower().split()).rstrip(".")
 
-    The memory is a list of facts ({"id": int, "text": str}). It is injected as
+
+class ManagedContext(ContextManager):
+    """Keep a bounded list of facts, plus the most recent turns.
+
+    The memory is a list of at most ``max_facts`` facts of at most
+    ``max_fact_chars`` characters ({"id": int, "text": str}). It is injected as
     one extra system message (id=None) right after the system prompt. The
-    recent turns work exactly like RecentWindowContext. update() asks the model
-    which facts to add, replace or delete, but only once every ``recent_turns``
-    turns, on all the user messages not yet processed: a message is always
-    still inside the recent window when the memory takes it over.
+    recent turns work exactly like RecentWindowContext.
+
+    update() asks the model which facts to add, replace or delete, but only
+    once every ``recent_turns`` turns, on all the user messages not yet
+    processed: a message is always still inside the recent window when the
+    memory takes it over. When the memory is full, new facts are rejected.
+    state() exposes the facts, the limits, the size and a log of the last
+    update, so that every decision can be explained.
     """
 
     name = "managed"
 
-    def __init__(self, model_call: ModelCall | None = None, recent_turns: int = 3):
+    def __init__(
+        self,
+        model_call: ModelCall | None = None,
+        recent_turns: int = 3,
+        max_facts: int = MAX_FACTS,
+        max_fact_chars: int = MAX_FACT_CHARS,
+    ):
         super().__init__(model_call=model_call, recent_turns=recent_turns)
+        if max_facts < 1 or max_fact_chars < 1:
+            raise ValueError("max_facts and max_fact_chars must be positive")
+        self.max_facts = max_facts
+        self.max_fact_chars = max_fact_chars
+        self._clear()
+
+    def _clear(self) -> None:
         self._facts: list[dict[str, Any]] = []
         self._next_fact_id = 1
         self._ignored = 0
+        self._rejected = 0
+        self._duplicates = 0
         self._last_processed_id = 0
         self._pending = 0
+        self._last_update: dict[str, Any] = {}
 
     def reset(self) -> None:
-        self._facts = []
-        self._next_fact_id = 1
-        self._ignored = 0
-        self._last_processed_id = 0
-        self._pending = 0
+        self._clear()
 
     def state(self) -> dict[str, Any]:
         # Return copies so that callers can never modify the memory.
         return {
             "facts": [dict(fact) for fact in self._facts],
+            "limits": {
+                "max_facts": self.max_facts,
+                "max_fact_chars": self.max_fact_chars,
+            },
+            "size_chars": sum(len(fact["text"]) for fact in self._facts),
             "ignored_operations": self._ignored,
+            "rejected_operations": self._rejected,
+            "duplicates_skipped": self._duplicates,
             "pending_turns": self._pending,
+            "last_update": copy.deepcopy(self._last_update),
         }
 
     def build(self, conversation: Conversation) -> Context:
@@ -136,7 +169,10 @@ class ManagedContext(ContextManager):
         data = json.loads(result.text)
         if not isinstance(data, dict):
             raise ValueError("maintenance output is not a JSON object")
-        self._apply_operations(data)
+
+        log = self._apply_operations(data)
+        log["user_message_ids"] = [m.id for m in unprocessed]
+        self._last_update = log
 
         # Only reached when the call succeeded: after a failure, the same
         # messages are retried at the next turn.
@@ -149,35 +185,68 @@ class ManagedContext(ContextManager):
         else:
             memory = "(empty)"
         numbered = "\n".join(f"{i}. {text}" for i, text in enumerate(user_texts, 1))
-        content = f"Current memory:\n{memory}\n\nLatest user messages:\n{numbered}"
+        content = (
+            f"Current memory:\n{memory}\n"
+            f"Memory: {len(self._facts)} of {self.max_facts} facts used. "
+            "When it is full, replace or delete a fact instead of adding one.\n\n"
+            f"Latest user messages:\n{numbered}"
+        )
         return [
             {"role": "system", "content": MAINTENANCE_PROMPT},
             {"role": "user", "content": content},
         ]
 
-    def _apply_operations(self, data: dict[str, Any]) -> None:
+    def _clean(self, text: Any) -> str:
+        text = str(text or "").strip()
+        return text[: self.max_fact_chars].rstrip()
+
+    def _apply_operations(self, data: dict[str, Any]) -> dict[str, Any]:
+        log: dict[str, Any] = {
+            "added": [],
+            "replaced": [],
+            "deleted": [],
+            "rejected": [],
+            "duplicates": [],
+        }
+
         for fact_id in data.get("delete") or []:
             fact = self._find_fact(fact_id)
             if fact is None:
                 self._ignored += 1
             else:
                 self._facts.remove(fact)
+                log["deleted"].append(dict(fact))
 
         for item in data.get("replace") or []:
-            fact = self._find_fact(item.get("id")) if isinstance(item, dict) else None
-            text = str(item.get("text") or "").strip() if isinstance(item, dict) else ""
+            if not isinstance(item, dict):
+                self._ignored += 1
+                continue
+            fact = self._find_fact(item.get("id"))
+            text = self._clean(item.get("text"))
             if fact is None or not text:
                 self._ignored += 1
-            else:
-                fact["text"] = text
+                continue
+            log["replaced"].append(
+                {"id": fact["id"], "old": fact["text"], "new": text}
+            )
+            fact["text"] = text
 
-        for text in data.get("add") or []:
-            text = str(text or "").strip()
+        for raw in data.get("add") or []:
+            text = self._clean(raw)
             if not text:
                 self._ignored += 1
+            elif any(_normalize(f["text"]) == _normalize(text) for f in self._facts):
+                self._duplicates += 1
+                log["duplicates"].append(text)
+            elif len(self._facts) >= self.max_facts:
+                self._rejected += 1
+                log["rejected"].append(text)
             else:
                 self._facts.append({"id": self._next_fact_id, "text": text})
                 self._next_fact_id += 1
+                log["added"].append(text)
+
+        return log
 
     def _find_fact(self, fact_id: Any) -> dict[str, Any] | None:
         for fact in self._facts:

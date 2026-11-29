@@ -121,7 +121,11 @@ def test_reset_clears_everything():
 
     m.reset()
 
-    assert m.state() == {"facts": [], "ignored_operations": 0, "pending_turns": 0}
+    state = m.state()
+    assert state["facts"] == []
+    assert state["ignored_operations"] == 0
+    assert state["pending_turns"] == 0
+    assert state["last_update"] == {}
 
 
 def test_reset_allows_a_fresh_conversation_to_be_processed():
@@ -236,3 +240,63 @@ def test_zero_recent_turns_still_updates_every_turn():
         play_turn(m, c)
 
     assert len(calls) == 3
+
+
+# --- Managed Context: bounded and explainable state --------------------------
+
+def test_exact_duplicate_facts_are_skipped():
+    m, c = new_managed(fake_model(add=["Answer in French."]))
+    play_turn(m, c)
+
+    m.model_call = fake_model(add=["answer in french"])
+    play_turn(m, c)
+
+    assert fact_texts(m) == ["Answer in French."]
+    assert m.state()["duplicates_skipped"] == 1
+
+
+def test_replace_plus_add_of_the_same_fact_leaves_a_single_fact():
+    m, c = new_managed(fake_model(add=["old"]))
+    play_turn(m, c)
+
+    m.model_call = fake_model(replace=[{"id": 1, "text": "new"}], add=["new"])
+    play_turn(m, c)
+
+    assert fact_texts(m) == ["new"]
+
+
+def test_memory_is_bounded_by_the_number_of_facts():
+    m = ManagedContext(
+        model_call=fake_model(add=["a", "b", "c", "d"]), recent_turns=1, max_facts=3
+    )
+    play_turn(m, Conversation("system"))
+
+    assert fact_texts(m) == ["a", "b", "c"]
+    assert m.state()["rejected_operations"] == 1
+    assert m.state()["last_update"]["rejected"] == ["d"]
+
+
+def test_fact_length_is_bounded():
+    m = ManagedContext(
+        model_call=fake_model(add=["x" * 50]), recent_turns=1, max_fact_chars=10
+    )
+    play_turn(m, Conversation("system"))
+
+    assert fact_texts(m) == ["x" * 10]
+    assert m.state()["size_chars"] == 10
+
+
+def test_last_update_explains_the_decisions():
+    m, c = new_managed(fake_model(add=["old"]))
+    play_turn(m, c)
+
+    m.model_call = fake_model(
+        replace=[{"id": 1, "text": "new"}], add=["other"], delete=[99]
+    )
+    play_turn(m, c)
+
+    update = m.state()["last_update"]
+    assert update["replaced"] == [{"id": 1, "old": "old", "new": "new"}]
+    assert update["added"] == ["other"]
+    assert update["user_message_ids"] == [3]
+    assert m.state()["ignored_operations"] == 1
