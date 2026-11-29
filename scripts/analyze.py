@@ -12,7 +12,8 @@ LOGS = "logs/final"
 SCENARIOS = [
     "recall", "context_growth", "persistent_constraint", "state_invalidation",
     "state_replacement", "trip_budget_update", "recipe_diet_cancel",
-    "quick_dinner_temporary", "code_language_nuance", "long_constraint",
+    "quick_dinner_temporary", "code_language_nuance", "charity_run_fact",
+    "long_constraint",
 ]
 POLICIES = ["stateless", "full-history", "recent-window", "managed"]
 MEAT = re.compile(
@@ -81,6 +82,14 @@ def check_code(r):
     ]
 
 
+def check_charity(r):
+    a = ans(r)
+    return [
+        ("date 21 septembre", bool(re.search(r"21\s+September|September\s+21", a, re.I))),
+        ("objectif 1 200 euros", bool(re.search(r"1[,\s.]?200\b", a))),
+    ]
+
+
 def check_long(r):
     return [("commence par DEFINITION", ans(r).strip().startswith("DEFINITION"))]
 
@@ -94,6 +103,7 @@ CHECKS = {
     "recipe_diet_cancel": check_recipe,
     "quick_dinner_temporary": check_dinner,
     "code_language_nuance": check_code,
+    "charity_run_fact": check_charity,
     "long_constraint": check_long,
 }
 

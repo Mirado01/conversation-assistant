@@ -1,0 +1,13 @@
+name: charity_run_fact
+description: Two precise facts (date and fundraising goal) given at turn 1 are needed at turn 10, after they have left the recent window.
+turns:
+- I'm organizing a charity 10 km run. It takes place on 21 September and our fundraising goal is 1,200 euros.
+- In at most two sentences, how should runners warm up before a 10 km race?
+- In at most two sentences, what is a sensible pacing strategy for a 10 km?
+- In at most two sentences, why do runners taper before a race?
+- In at most two sentences, what should a runner eat the evening before a race?
+- In at most two sentences, how many water stations does a 10 km race usually need?
+- In at most two sentences, what do volunteers usually do on race day?
+- In at most two sentences, how do you choose good running shoes?
+- In at most two sentences, what is a negative split?
+- Write a two-sentence announcement for the run, including its date and its fundraising goal.

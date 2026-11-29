@@ -14,7 +14,7 @@ if [ ! -f logs/final/RUN_INFO.txt ]; then
   } > logs/final/RUN_INFO.txt
 fi
 
-SCENARIOS="recall context_growth persistent_constraint state_invalidation state_replacement trip_budget_update recipe_diet_cancel quick_dinner_temporary code_language_nuance long_constraint"
+SCENARIOS="recall context_growth persistent_constraint state_invalidation state_replacement trip_budget_update recipe_diet_cancel quick_dinner_temporary code_language_nuance charity_run_fact long_constraint"
 POLICIES="full_history recent_window managed"
 failed=""
 

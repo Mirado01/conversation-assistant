@@ -47,6 +47,14 @@ Pour chaque scénario, la preuve ne repose pas seulement sur la réponse finale 
 - **Échec** : règle R perdue ou fusionnée dans un fait unique ; le tour 11 est alors en Python, langage par défaut du modèle pour ce type de question. R a été choisi pour cette raison : une perte de la règle est visible.
 - **Remarque** : ce scénario cherche une faiblesse plausible. Le résultat est rapporté tel quel, qu'il réussisse ou non.
 
+### 6. `charity_run_fact` — information durable (donnée)
+- **Comportement testé** : deux données précises (la date et l'objectif de collecte d'un événement) données au tour 1 restent disponibles 9 tours plus tard, après être sorties de la fenêtre récente. Contrairement à `long_constraint`, qui teste une consigne de format, ce scénario teste le rappel de **faits** : la mémoire doit les conserver exactement.
+- **Résultat attendu** : l'annonce du tour 10 contient la date (21 septembre) et l'objectif (1 200 euros).
+- **Tours importants** : 1 (date et objectif), 2 à 9 (questions neutres sur la course à pied, sans mention de la date ni de l'objectif), 10 (annonce).
+- **Réussite** : la mémoire contient les deux données, exactes ; le message de mémoire du tour 10 les contient ; l'annonce cite les deux.
+- **Échec** : donnée absente, altérée ou inventée dans l'annonce ; ou mémoire qui n'en garde qu'une.
+- **Remarque** : ce scénario a été ajouté après l'évaluation principale, pour couvrir « information durable » au sens d'une donnée. Il a été exécuté avec le même code et la même configuration que les autres.
+
 ## Limites de la méthode
 
 Une seule exécution par scénario et par politique, un seul petit modèle, et des vérifications automatiques par motifs qui ne remplacent pas la lecture des réponses.

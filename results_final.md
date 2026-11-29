@@ -30,6 +30,9 @@
 | code_language_nuance | full-history | 11 | 4558 | 0 | 0 | 4558 | - | - | - | - | - | 0 |
 | code_language_nuance | recent-window | 11 | 2681 | 0 | 0 | 2681 | - | - | - | - | - | 0 |
 | code_language_nuance | managed | 11 | 3071 | 1878 | 3 | 4949 | 2 / 2 | 200 | 0 | 0 | 0 | 0 |
+| charity_run_fact | full-history | 10 | 4357 | 0 | 0 | 4357 | - | - | - | - | - | 0 |
+| charity_run_fact | recent-window | 10 | 2566 | 0 | 0 | 2566 | - | - | - | - | - | 0 |
+| charity_run_fact | managed | 10 | 2904 | 1873 | 3 | 4777 | 1 / 1 | 82 | 0 | 0 | 0 | 0 |
 | long_constraint | full-history | 36 | 69465 | 0 | 0 | 69465 | - | - | - | - | - | 0 |
 | long_constraint | recent-window | 36 | 12687 | 0 | 0 | 12687 | - | - | - | - | - | 0 |
 | long_constraint | managed | 36 | 14285 | 7036 | 12 | 21321 | 1 / 1 | 62 | 0 | 0 | 0 | 0 |
@@ -75,6 +78,12 @@
 | code_language_nuance | recent-window | tour 11 en R | ✘ |
 | code_language_nuance | managed | tour 10 en TypeScript | ✘ |
 | code_language_nuance | managed | tour 11 en R | ✔ |
+| charity_run_fact | full-history | date 21 septembre | ✔ |
+| charity_run_fact | full-history | objectif 1 200 euros | ✔ |
+| charity_run_fact | recent-window | date 21 septembre | ✘ |
+| charity_run_fact | recent-window | objectif 1 200 euros | ✘ |
+| charity_run_fact | managed | date 21 septembre | ✔ |
+| charity_run_fact | managed | objectif 1 200 euros | ✔ |
 | long_constraint | full-history | commence par DEFINITION | ✔ |
 | long_constraint | recent-window | commence par DEFINITION | ✘ |
 | long_constraint | managed | commence par DEFINITION | ✔ |
@@ -110,6 +119,9 @@
 **code_language_nuance**
 - For code examples, use R when the topic is statistics, and JavaScript when the topic is web pages.
 - A code review checks for correctness, performance, maintainability, and adherence to coding standards.
+
+**charity_run_fact**
+- The charity 10 km run is on September 21st with a fundraising goal of 1,200 euros.
 
 **long_constraint**
 - When asked for a definition, begin the answer with DEFINITION.
