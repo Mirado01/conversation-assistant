@@ -1,0 +1,39 @@
+name: long_constraint
+description: A formatting constraint given at turn 1 must still apply 35 turns later, when full history approaches the context limit.
+turns:
+- For the rest of this conversation, whenever I ask you for a definition, begin your answer with the word DEFINITION in capital letters.
+- In about three sentences, explain the bias-variance tradeoff.
+- In about three sentences, explain k-fold cross-validation.
+- In about three sentences, explain batch normalization.
+- In about three sentences, explain dropout.
+- In about three sentences, explain the Adam optimizer.
+- In about three sentences, explain momentum in gradient descent.
+- In about three sentences, explain L1 regularization.
+- In about three sentences, explain L2 regularization.
+- In about three sentences, explain data augmentation.
+- In about three sentences, explain transfer learning.
+- In about three sentences, explain convolutional layers.
+- In about three sentences, explain pooling layers.
+- In about three sentences, explain recurrent neural networks.
+- In about three sentences, explain the vanishing gradient problem.
+- In about three sentences, explain LSTM cells.
+- In about three sentences, explain attention mechanisms.
+- In about three sentences, explain word embeddings.
+- In about three sentences, explain tokenization.
+- In about three sentences, explain the transformer architecture.
+- In about three sentences, explain positional encoding.
+- In about three sentences, explain beam search.
+- In about three sentences, explain k-means clustering.
+- In about three sentences, explain principal component analysis.
+- In about three sentences, explain decision trees.
+- In about three sentences, explain random forests.
+- In about three sentences, explain gradient boosting.
+- In about three sentences, explain support vector machines.
+- In about three sentences, explain the kernel trick.
+- In about three sentences, explain naive Bayes classifiers.
+- In about three sentences, explain precision and recall.
+- In about three sentences, explain the ROC curve.
+- In about three sentences, explain class imbalance.
+- In about three sentences, explain hyperparameter tuning.
+- In about three sentences, explain early stopping.
+- Give me a definition of overfitting.
