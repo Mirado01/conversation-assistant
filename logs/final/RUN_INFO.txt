@@ -1,0 +1,12 @@
+date: 2026-11-29T10:48:49+01:00
+commit: e8f5101
+tags: pre-final-evaluation 
+name = "gemma4:e2b"
+num_ctx = 4096
+num_predict = 500
+temperature = 0.2
+seed = 42
+think = "off"
+recent_turns = 3
+NAME          ID              SIZE      MODIFIED     
+gemma4:e2b    b37049369adf    4.6 GB    16 hours ago    

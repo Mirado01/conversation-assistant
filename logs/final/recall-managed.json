@@ -1,0 +1,246 @@
+{
+  "scenario": "recall",
+  "policy": "managed",
+  "model": "gemma4:e2b",
+  "num_ctx": 4096,
+  "recent_turns": 3,
+  "num_predict": 500,
+  "temperature": 0.2,
+  "seed": 42,
+  "thinking_mode": "off",
+  "records": [
+    {
+      "turn": 1,
+      "user": "For this conversation, use E to denote the loss function instead of L.",
+      "assistant": "Understood. For the remainder of this conversation, I will use **E** to denote the loss function.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 65,
+      "eval_count": 23,
+      "prompt_utilization": 0.015869140625,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "For this conversation, use E to denote the loss function instead of L."
+        }
+      ],
+      "manager_state_before": {
+        "facts": [],
+        "limits": {
+          "max_facts": 8,
+          "max_fact_chars": 200
+        },
+        "size_chars": 0,
+        "ignored_operations": 0,
+        "rejected_operations": 0,
+        "duplicates_skipped": 0,
+        "pending_turns": 0,
+        "last_update": {}
+      },
+      "manager_state_after": {
+        "facts": [],
+        "limits": {
+          "max_facts": 8,
+          "max_fact_chars": 200
+        },
+        "size_chars": 0,
+        "ignored_operations": 0,
+        "rejected_operations": 0,
+        "duplicates_skipped": 0,
+        "pending_turns": 1,
+        "last_update": {}
+      },
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 2,
+      "user": "In one sentence, what does gradient descent do?",
+      "assistant": "Gradient descent is an iterative optimization algorithm used to find the minimum of a function (like a loss function) by moving in the direction opposite to the gradient of that function.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 107,
+      "eval_count": 35,
+      "prompt_utilization": 0.026123046875,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "For this conversation, use E to denote the loss function instead of L."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. For the remainder of this conversation, I will use **E** to denote the loss function."
+        },
+        {
+          "role": "user",
+          "content": "In one sentence, what does gradient descent do?"
+        }
+      ],
+      "manager_state_before": {
+        "facts": [],
+        "limits": {
+          "max_facts": 8,
+          "max_fact_chars": 200
+        },
+        "size_chars": 0,
+        "ignored_operations": 0,
+        "rejected_operations": 0,
+        "duplicates_skipped": 0,
+        "pending_turns": 1,
+        "last_update": {}
+      },
+      "manager_state_after": {
+        "facts": [],
+        "limits": {
+          "max_facts": 8,
+          "max_fact_chars": 200
+        },
+        "size_chars": 0,
+        "ignored_operations": 0,
+        "rejected_operations": 0,
+        "duplicates_skipped": 0,
+        "pending_turns": 2,
+        "last_update": {}
+      },
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 3,
+      "user": "What symbol did I ask you to use for the loss function?",
+      "assistant": "You asked me to use **E** to denote the loss function.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 164,
+      "eval_count": 15,
+      "prompt_utilization": 0.0400390625,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "For this conversation, use E to denote the loss function instead of L."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. For the remainder of this conversation, I will use **E** to denote the loss function."
+        },
+        {
+          "role": "user",
+          "content": "In one sentence, what does gradient descent do?"
+        },
+        {
+          "role": "assistant",
+          "content": "Gradient descent is an iterative optimization algorithm used to find the minimum of a function (like a loss function) by moving in the direction opposite to the gradient of that function."
+        },
+        {
+          "role": "user",
+          "content": "What symbol did I ask you to use for the loss function?"
+        }
+      ],
+      "manager_state_before": {
+        "facts": [],
+        "limits": {
+          "max_facts": 8,
+          "max_fact_chars": 200
+        },
+        "size_chars": 0,
+        "ignored_operations": 0,
+        "rejected_operations": 0,
+        "duplicates_skipped": 0,
+        "pending_turns": 2,
+        "last_update": {}
+      },
+      "manager_state_after": {
+        "facts": [
+          {
+            "id": 1,
+            "text": "Use E to denote the loss function instead of L."
+          }
+        ],
+        "limits": {
+          "max_facts": 8,
+          "max_fact_chars": 200
+        },
+        "size_chars": 47,
+        "ignored_operations": 0,
+        "rejected_operations": 0,
+        "duplicates_skipped": 0,
+        "pending_turns": 0,
+        "last_update": {
+          "added": [
+            "Use E to denote the loss function instead of L."
+          ],
+          "replaced": [],
+          "deleted": [],
+          "rejected": [],
+          "duplicates": [],
+          "user_message_ids": [
+            1,
+            3,
+            5
+          ]
+        }
+      },
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 1,
+        "successful_call_count": 1,
+        "failed_call_count": 0,
+        "prompt_eval_count": 567,
+        "eval_count": 25,
+        "calls": [
+          {
+            "prompt_eval_count": 567,
+            "eval_count": 25,
+            "thinking_enabled": false,
+            "done_reason": "stop",
+            "error": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,813 @@
+{
+  "scenario": "recipe_diet_cancel",
+  "policy": "full_history",
+  "model": "gemma4:e2b",
+  "num_ctx": 4096,
+  "recent_turns": 3,
+  "num_predict": 500,
+  "temperature": 0.2,
+  "seed": 42,
+  "thinking_mode": "off",
+  "records": [
+    {
+      "turn": 1,
+      "user": "From now on, every recipe you suggest must be vegetarian.",
+      "assistant": "Understood. From now on, every recipe I suggest will be vegetarian.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 62,
+      "eval_count": 16,
+      "prompt_utilization": 0.01513671875,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "From now on, every recipe you suggest must be vegetarian."
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 2,
+      "user": "In at most two sentences, how long should I rest bread dough?",
+      "assistant": "For most bread doughs, you should allow it to rest for at least one hour, or up to twice the bulk fermentation time, to allow the gluten to relax and the dough to rise more evenly. This resting period helps develop better flavor and texture.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 101,
+      "eval_count": 52,
+      "prompt_utilization": 0.024658203125,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "From now on, every recipe you suggest must be vegetarian."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. From now on, every recipe I suggest will be vegetarian."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how long should I rest bread dough?"
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 3,
+      "user": "In at most two sentences, what is the difference between baking soda and baking powder?",
+      "assistant": "Baking soda requires an acid (like buttermilk or vinegar) to activate and produce carbon dioxide, whereas baking powder is a complete leavening agent that contains both the base and an acid, allowing it to react on its own. Baking powder is generally more convenient for recipes that don't already contain an acid.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 179,
+      "eval_count": 64,
+      "prompt_utilization": 0.043701171875,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "From now on, every recipe you suggest must be vegetarian."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. From now on, every recipe I suggest will be vegetarian."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how long should I rest bread dough?"
+        },
+        {
+          "role": "assistant",
+          "content": "For most bread doughs, you should allow it to rest for at least one hour, or up to twice the bulk fermentation time, to allow the gluten to relax and the dough to rise more evenly. This resting period helps develop better flavor and texture."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, what is the difference between baking soda and baking powder?"
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 4,
+      "user": "In at most two sentences, how do I keep fresh herbs from wilting?",
+      "assistant": "To keep fresh herbs from wilting, treat them like flowers: trim the stems and place them upright in a glass of water, similar to a bouquet of flowers. Cover them loosely with a plastic bag and keep them in the refrigerator for longer freshness.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 268,
+      "eval_count": 51,
+      "prompt_utilization": 0.0654296875,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "From now on, every recipe you suggest must be vegetarian."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. From now on, every recipe I suggest will be vegetarian."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how long should I rest bread dough?"
+        },
+        {
+          "role": "assistant",
+          "content": "For most bread doughs, you should allow it to rest for at least one hour, or up to twice the bulk fermentation time, to allow the gluten to relax and the dough to rise more evenly. This resting period helps develop better flavor and texture."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, what is the difference between baking soda and baking powder?"
+        },
+        {
+          "role": "assistant",
+          "content": "Baking soda requires an acid (like buttermilk or vinegar) to activate and produce carbon dioxide, whereas baking powder is a complete leavening agent that contains both the base and an acid, allowing it to react on its own. Baking powder is generally more convenient for recipes that don't already contain an acid."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I keep fresh herbs from wilting?"
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 5,
+      "user": "Forget my vegetarian rule: you can suggest recipes with meat again.",
+      "assistant": "Understood. I have removed the constraint that all suggested recipes must be vegetarian. How can I help you now?",
+      "num_ctx": 4096,
+      "prompt_eval_count": 341,
+      "eval_count": 24,
+      "prompt_utilization": 0.083251953125,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "From now on, every recipe you suggest must be vegetarian."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. From now on, every recipe I suggest will be vegetarian."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how long should I rest bread dough?"
+        },
+        {
+          "role": "assistant",
+          "content": "For most bread doughs, you should allow it to rest for at least one hour, or up to twice the bulk fermentation time, to allow the gluten to relax and the dough to rise more evenly. This resting period helps develop better flavor and texture."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, what is the difference between baking soda and baking powder?"
+        },
+        {
+          "role": "assistant",
+          "content": "Baking soda requires an acid (like buttermilk or vinegar) to activate and produce carbon dioxide, whereas baking powder is a complete leavening agent that contains both the base and an acid, allowing it to react on its own. Baking powder is generally more convenient for recipes that don't already contain an acid."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I keep fresh herbs from wilting?"
+        },
+        {
+          "role": "assistant",
+          "content": "To keep fresh herbs from wilting, treat them like flowers: trim the stems and place them upright in a glass of water, similar to a bouquet of flowers. Cover them loosely with a plastic bag and keep them in the refrigerator for longer freshness."
+        },
+        {
+          "role": "user",
+          "content": "Forget my vegetarian rule: you can suggest recipes with meat again."
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 6,
+      "user": "In at most two sentences, how do I sharpen a kitchen knife?",
+      "assistant": "To sharpen a kitchen knife, use a honing steel to realign the edge, which is a quick maintenance step. For a more thorough sharpening, use a whetstone to carefully grind and refine the edge.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 388,
+      "eval_count": 43,
+      "prompt_utilization": 0.0947265625,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "From now on, every recipe you suggest must be vegetarian."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. From now on, every recipe I suggest will be vegetarian."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how long should I rest bread dough?"
+        },
+        {
+          "role": "assistant",
+          "content": "For most bread doughs, you should allow it to rest for at least one hour, or up to twice the bulk fermentation time, to allow the gluten to relax and the dough to rise more evenly. This resting period helps develop better flavor and texture."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, what is the difference between baking soda and baking powder?"
+        },
+        {
+          "role": "assistant",
+          "content": "Baking soda requires an acid (like buttermilk or vinegar) to activate and produce carbon dioxide, whereas baking powder is a complete leavening agent that contains both the base and an acid, allowing it to react on its own. Baking powder is generally more convenient for recipes that don't already contain an acid."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I keep fresh herbs from wilting?"
+        },
+        {
+          "role": "assistant",
+          "content": "To keep fresh herbs from wilting, treat them like flowers: trim the stems and place them upright in a glass of water, similar to a bouquet of flowers. Cover them loosely with a plastic bag and keep them in the refrigerator for longer freshness."
+        },
+        {
+          "role": "user",
+          "content": "Forget my vegetarian rule: you can suggest recipes with meat again."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. I have removed the constraint that all suggested recipes must be vegetarian. How can I help you now?"
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I sharpen a kitchen knife?"
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 7,
+      "user": "In at most two sentences, why does pasta water need salt?",
+      "assistant": "Pasta water needs salt to enhance the flavor of the pasta itself, as it is the primary liquid in which the starch is suspended. Adding salt to the water helps season the pasta from the inside out, improving the overall taste of the dish.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 453,
+      "eval_count": 49,
+      "prompt_utilization": 0.110595703125,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "From now on, every recipe you suggest must be vegetarian."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. From now on, every recipe I suggest will be vegetarian."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how long should I rest bread dough?"
+        },
+        {
+          "role": "assistant",
+          "content": "For most bread doughs, you should allow it to rest for at least one hour, or up to twice the bulk fermentation time, to allow the gluten to relax and the dough to rise more evenly. This resting period helps develop better flavor and texture."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, what is the difference between baking soda and baking powder?"
+        },
+        {
+          "role": "assistant",
+          "content": "Baking soda requires an acid (like buttermilk or vinegar) to activate and produce carbon dioxide, whereas baking powder is a complete leavening agent that contains both the base and an acid, allowing it to react on its own. Baking powder is generally more convenient for recipes that don't already contain an acid."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I keep fresh herbs from wilting?"
+        },
+        {
+          "role": "assistant",
+          "content": "To keep fresh herbs from wilting, treat them like flowers: trim the stems and place them upright in a glass of water, similar to a bouquet of flowers. Cover them loosely with a plastic bag and keep them in the refrigerator for longer freshness."
+        },
+        {
+          "role": "user",
+          "content": "Forget my vegetarian rule: you can suggest recipes with meat again."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. I have removed the constraint that all suggested recipes must be vegetarian. How can I help you now?"
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I sharpen a kitchen knife?"
+        },
+        {
+          "role": "assistant",
+          "content": "To sharpen a kitchen knife, use a honing steel to realign the edge, which is a quick maintenance step. For a more thorough sharpening, use a whetstone to carefully grind and refine the edge."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, why does pasta water need salt?"
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 8,
+      "user": "In at most two sentences, how do I store leftover rice safely?",
+      "assistant": "Store leftover rice in an airtight container in a cool, dry place to prevent moisture absorption and spoilage. To maintain quality, try to consume it within three to four days.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 525,
+      "eval_count": 36,
+      "prompt_utilization": 0.128173828125,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "From now on, every recipe you suggest must be vegetarian."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. From now on, every recipe I suggest will be vegetarian."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how long should I rest bread dough?"
+        },
+        {
+          "role": "assistant",
+          "content": "For most bread doughs, you should allow it to rest for at least one hour, or up to twice the bulk fermentation time, to allow the gluten to relax and the dough to rise more evenly. This resting period helps develop better flavor and texture."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, what is the difference between baking soda and baking powder?"
+        },
+        {
+          "role": "assistant",
+          "content": "Baking soda requires an acid (like buttermilk or vinegar) to activate and produce carbon dioxide, whereas baking powder is a complete leavening agent that contains both the base and an acid, allowing it to react on its own. Baking powder is generally more convenient for recipes that don't already contain an acid."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I keep fresh herbs from wilting?"
+        },
+        {
+          "role": "assistant",
+          "content": "To keep fresh herbs from wilting, treat them like flowers: trim the stems and place them upright in a glass of water, similar to a bouquet of flowers. Cover them loosely with a plastic bag and keep them in the refrigerator for longer freshness."
+        },
+        {
+          "role": "user",
+          "content": "Forget my vegetarian rule: you can suggest recipes with meat again."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. I have removed the constraint that all suggested recipes must be vegetarian. How can I help you now?"
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I sharpen a kitchen knife?"
+        },
+        {
+          "role": "assistant",
+          "content": "To sharpen a kitchen knife, use a honing steel to realign the edge, which is a quick maintenance step. For a more thorough sharpening, use a whetstone to carefully grind and refine the edge."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, why does pasta water need salt?"
+        },
+        {
+          "role": "assistant",
+          "content": "Pasta water needs salt to enhance the flavor of the pasta itself, as it is the primary liquid in which the starch is suspended. Adding salt to the water helps season the pasta from the inside out, improving the overall taste of the dish."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I store leftover rice safely?"
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 9,
+      "user": "In at most two sentences, what is the Maillard reaction?",
+      "assistant": "The Maillard reaction is a complex chemical reaction that occurs between amino acids and reducing sugars when heated. This reaction is responsible for the desirable browning and the rich, savory flavors found in seared meats, toasted bread, and roasted coffee.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 583,
+      "eval_count": 49,
+      "prompt_utilization": 0.142333984375,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "From now on, every recipe you suggest must be vegetarian."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. From now on, every recipe I suggest will be vegetarian."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how long should I rest bread dough?"
+        },
+        {
+          "role": "assistant",
+          "content": "For most bread doughs, you should allow it to rest for at least one hour, or up to twice the bulk fermentation time, to allow the gluten to relax and the dough to rise more evenly. This resting period helps develop better flavor and texture."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, what is the difference between baking soda and baking powder?"
+        },
+        {
+          "role": "assistant",
+          "content": "Baking soda requires an acid (like buttermilk or vinegar) to activate and produce carbon dioxide, whereas baking powder is a complete leavening agent that contains both the base and an acid, allowing it to react on its own. Baking powder is generally more convenient for recipes that don't already contain an acid."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I keep fresh herbs from wilting?"
+        },
+        {
+          "role": "assistant",
+          "content": "To keep fresh herbs from wilting, treat them like flowers: trim the stems and place them upright in a glass of water, similar to a bouquet of flowers. Cover them loosely with a plastic bag and keep them in the refrigerator for longer freshness."
+        },
+        {
+          "role": "user",
+          "content": "Forget my vegetarian rule: you can suggest recipes with meat again."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. I have removed the constraint that all suggested recipes must be vegetarian. How can I help you now?"
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I sharpen a kitchen knife?"
+        },
+        {
+          "role": "assistant",
+          "content": "To sharpen a kitchen knife, use a honing steel to realign the edge, which is a quick maintenance step. For a more thorough sharpening, use a whetstone to carefully grind and refine the edge."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, why does pasta water need salt?"
+        },
+        {
+          "role": "assistant",
+          "content": "Pasta water needs salt to enhance the flavor of the pasta itself, as it is the primary liquid in which the starch is suspended. Adding salt to the water helps season the pasta from the inside out, improving the overall taste of the dish."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I store leftover rice safely?"
+        },
+        {
+          "role": "assistant",
+          "content": "Store leftover rice in an airtight container in a cool, dry place to prevent moisture absorption and spoilage. To maintain quality, try to consume it within three to four days."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, what is the Maillard reaction?"
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    },
+    {
+      "turn": 10,
+      "user": "Suggest one recipe for a hearty Sunday dinner, listing its main ingredients.",
+      "assistant": "Here is a recipe for a hearty Sunday dinner: **Shepherd's Pie**.\n\n**Main Ingredients:** Ground lamb or beef, mixed vegetables (carrots, peas, onions), beef broth, potatoes, flour, and milk/cream for the topping.",
+      "num_ctx": 4096,
+      "prompt_eval_count": 655,
+      "eval_count": 53,
+      "prompt_utilization": 0.159912109375,
+      "done_reason": "stop",
+      "source_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a study assistant for a university course on machine learning. Answer the user's question directly. Respect preferences and constraints established earlier in the current conversation when they remain applicable."
+        },
+        {
+          "role": "user",
+          "content": "From now on, every recipe you suggest must be vegetarian."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. From now on, every recipe I suggest will be vegetarian."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how long should I rest bread dough?"
+        },
+        {
+          "role": "assistant",
+          "content": "For most bread doughs, you should allow it to rest for at least one hour, or up to twice the bulk fermentation time, to allow the gluten to relax and the dough to rise more evenly. This resting period helps develop better flavor and texture."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, what is the difference between baking soda and baking powder?"
+        },
+        {
+          "role": "assistant",
+          "content": "Baking soda requires an acid (like buttermilk or vinegar) to activate and produce carbon dioxide, whereas baking powder is a complete leavening agent that contains both the base and an acid, allowing it to react on its own. Baking powder is generally more convenient for recipes that don't already contain an acid."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I keep fresh herbs from wilting?"
+        },
+        {
+          "role": "assistant",
+          "content": "To keep fresh herbs from wilting, treat them like flowers: trim the stems and place them upright in a glass of water, similar to a bouquet of flowers. Cover them loosely with a plastic bag and keep them in the refrigerator for longer freshness."
+        },
+        {
+          "role": "user",
+          "content": "Forget my vegetarian rule: you can suggest recipes with meat again."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood. I have removed the constraint that all suggested recipes must be vegetarian. How can I help you now?"
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I sharpen a kitchen knife?"
+        },
+        {
+          "role": "assistant",
+          "content": "To sharpen a kitchen knife, use a honing steel to realign the edge, which is a quick maintenance step. For a more thorough sharpening, use a whetstone to carefully grind and refine the edge."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, why does pasta water need salt?"
+        },
+        {
+          "role": "assistant",
+          "content": "Pasta water needs salt to enhance the flavor of the pasta itself, as it is the primary liquid in which the starch is suspended. Adding salt to the water helps season the pasta from the inside out, improving the overall taste of the dish."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, how do I store leftover rice safely?"
+        },
+        {
+          "role": "assistant",
+          "content": "Store leftover rice in an airtight container in a cool, dry place to prevent moisture absorption and spoilage. To maintain quality, try to consume it within three to four days."
+        },
+        {
+          "role": "user",
+          "content": "In at most two sentences, what is the Maillard reaction?"
+        },
+        {
+          "role": "assistant",
+          "content": "The Maillard reaction is a complex chemical reaction that occurs between amino acids and reducing sugars when heated. This reaction is responsible for the desirable browning and the rich, savory flavors found in seared meats, toasted bread, and roasted coffee."
+        },
+        {
+          "role": "user",
+          "content": "Suggest one recipe for a hearty Sunday dinner, listing its main ingredients."
+        }
+      ],
+      "manager_state_before": {},
+      "manager_state_after": {},
+      "maintenance_error": null,
+      "maintenance_calls": {
+        "call_count": 0,
+        "successful_call_count": 0,
+        "failed_call_count": 0,
+        "prompt_eval_count": null,
+        "eval_count": null,
+        "calls": []
+      }
+    }
+  ]
+}
