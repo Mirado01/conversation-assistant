@@ -2,3 +2,8 @@
 .venv/
 __pycache__/
 logs/chat-*.jsonl
+
+# Fichiers contenant des secrets
+.env
+.env.*
+!.env.example
