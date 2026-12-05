@@ -10,7 +10,7 @@ Ce document décrit notre travail sur le dépôt fourni par le cours (`README.md
 | Politique Recent Window (3 derniers tours complets) | `assistant/context/recent_window.py` |
 | Politique Managed (mémoire de faits bornée et inspectable) | `assistant/context/managed.py` |
 | Tests unitaires des trois politiques (sans Ollama) | `tests/test_context_policies.py` |
-| Scénarios personnels (5) | `scenarios/long_constraint.yaml`, `trip_budget_update.yaml`, `recipe_diet_cancel.yaml`, `quick_dinner_temporary.yaml`, `code_language_nuance.yaml` |
+| Scénarios personnels (6) | `scenarios/long_constraint.yaml`, `trip_budget_update.yaml`, `recipe_diet_cancel.yaml`, `quick_dinner_temporary.yaml`, `code_language_nuance.yaml`, `charity_run_fact.yaml` |
 | Documentation des scénarios | `SCENARIOS.md` |
 | Lancement de l'évaluation finale | `scripts/run_all.sh` |
 | Analyse des traces, tableaux, chaîne de preuve | `scripts/analyze.py` |
@@ -32,7 +32,7 @@ Deux tests d'origine (`tests/test_student_contracts.py`) ont été activés en r
 
 ```bash
 uv run pytest                                   # 118 tests, sans Ollama
-bash scripts/run_all.sh                         # évaluation finale : 10 scénarios x 3 politiques
+bash scripts/run_all.sh                         # évaluation finale : 11 scénarios x 3 politiques
 uv run python scripts/analyze.py                # écrit results_final.md
 uv run python scripts/analyze.py show code_language_nuance managed 10
                                                 # réponse, contexte envoyé, état avant / après, pour un tour
@@ -71,14 +71,14 @@ Historique des versions (traces de développement dans `logs/`, fichiers `*-mana
 
 ## 6. Évaluation
 
-10 scénarios (5 fournis, 5 personnels décrits dans `SCENARIOS.md`), chacun exécuté avec les trois politiques à configuration identique (plus `stateless` pour `recall`). Détail des coûts et de la taille de l'état : `results_final.md`.
+11 scénarios (5 fournis, 6 personnels décrits dans `SCENARIOS.md`), chacun exécuté avec les trois politiques à configuration identique (plus `stateless` pour `recall`). Détail des coûts et de la taille de l'état : `results_final.md`.
 
 Résultats principaux, d'après les vérifications automatiques (indicatives, à confirmer par la lecture des réponses) :
 
-- **Managed** réussit 8 des 9 scénarios vérifiés. Il échoue au tour 10 de `code_language_nuance` : voir `ANALYSE_ECHEC.md`.
-- **Recent Window** échoue sur 5 scénarios (`persistent_constraint`, `state_replacement`, `trip_budget_update`, `code_language_nuance`, `long_constraint`) : l'information sort de la fenêtre. Il réussit sur `state_invalidation` et `recipe_diet_cancel` par oubli, pas parce qu'il a invalidé quoi que ce soit.
+- **Managed** réussit 9 des 10 scénarios vérifiés. Il échoue au tour 10 de `code_language_nuance` : voir `ANALYSE_ECHEC.md`. Sur `charity_run_fact`, il restitue la date et l'objectif avec un seul fait en mémoire (82 caractères), pour un coût total supérieur de 10 % à celui de Full History.
+- **Recent Window** échoue sur 6 scénarios (`persistent_constraint`, `state_replacement`, `trip_budget_update`, `code_language_nuance`, `charity_run_fact`, `long_constraint`) : l'information sort de la fenêtre. Sur `charity_run_fact`, il invente un événement, une date et un montant au lieu de signaler qu'il ne connaît pas ces données. Il réussit sur `state_invalidation` et `recipe_diet_cancel` par oubli, pas parce qu'il a invalidé quoi que ce soit.
 - **Full History** échoue sur `state_invalidation` : réponse sans le résultat, malgré l'annulation présente dans son contexte.
-- **Coût** : Managed est moins cher que Full History sur 3 scénarios sur 10 (`long_constraint` : 21 321 tokens contre 69 465, soit environ −69 % ; `persistent_constraint` environ −13 % ; `trip_budget_update` environ −5 %) et plus cher sur les 7 autres. La maintenance coûte environ 600 tokens par appel. Le prompt de Full History croît d'environ 100 tokens par tour, celui de Managed reste à peu près plat.
+- **Coût** : Managed est moins cher que Full History sur 3 scénarios sur 11 (`long_constraint` : 21 321 tokens contre 69 465, soit environ −69 % ; `persistent_constraint` environ −13 % ; `trip_budget_update` environ −5 %) et plus cher sur les 8 autres. La maintenance coûte environ 600 tokens par appel. Le prompt de Full History croît d'environ 100 tokens par tour, celui de Managed reste à peu près plat.
 
 ## 7. Limites
 
